@@ -1,0 +1,378 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #080a0f;
+  color: #f5f7fb;
+  --panel: #111722;
+  --panel-strong: #161f2d;
+  --line: #253144;
+  --muted: #8d99aa;
+  --accent: #58d7ff;
+  --danger: #ff6b6b;
+  --amber: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(88, 215, 255, 0.16), transparent 34rem),
+    linear-gradient(135deg, #080a0f 0%, #121722 52%, #0a0d13 100%);
+}
+
+button {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: #172131;
+  color: #f5f7fb;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    background 120ms ease,
+    border-color 120ms ease;
+  user-select: none;
+}
+
+button:hover {
+  background: #203049;
+  border-color: rgba(88, 215, 255, 0.55);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.game-shell {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) 280px;
+  gap: 22px;
+  align-items: start;
+}
+
+.play-section {
+  min-width: 0;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1;
+}
+
+h1 {
+  font-size: clamp(2rem, 8vw, 5rem);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h2 {
+  color: #d8e1ef;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-chip {
+  min-width: 94px;
+  border: 1px solid rgba(88, 215, 255, 0.28);
+  border-radius: 999px;
+  padding: 8px 13px;
+  background: rgba(11, 18, 28, 0.76);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.board-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 12px;
+  background: rgba(11, 15, 23, 0.86);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.36);
+}
+
+.game-canvas {
+  width: 100%;
+  aspect-ratio: 308 / 568;
+}
+
+.game-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 12px;
+}
+
+.status-banner {
+  position: absolute;
+  inset: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(5, 8, 13, 0.7);
+  color: #ffffff;
+  font-size: clamp(1.8rem, 8vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(3px);
+}
+
+.status-banner.is-hidden {
+  display: none;
+}
+
+.side-panel {
+  display: grid;
+  gap: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 18px;
+  background: rgba(17, 23, 34, 0.88);
+  box-shadow: 0 22px 66px rgba(0, 0, 0, 0.26);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.metric {
+  min-height: 68px;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--panel-strong);
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #ffffff;
+  font-size: clamp(1.45rem, 6vw, 2.35rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.piece-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.next-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.preview-grid {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px;
+  background: #0c121d;
+}
+
+.next-stack .preview-grid,
+#hold-piece .preview-grid {
+  width: 100%;
+  max-width: 108px;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.mini-cell {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.mini-cell.is-filled {
+  background: var(--piece-color);
+  box-shadow:
+    inset 0 7px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -7px 0 rgba(0, 0, 0, 0.16);
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.action-row button,
+.touch-pad button {
+  min-height: 52px;
+  font-size: 1.1rem;
+}
+
+.touch-pad {
+  width: 100%;
+  max-width: 380px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px auto 0;
+}
+
+.touch-pad button {
+  min-width: 0;
+  background: rgba(23, 33, 49, 0.9);
+}
+
+@media (max-width: 780px) {
+  #app {
+    padding: 16px;
+    place-items: start center;
+  }
+
+  .game-shell {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: calc(100vw - 32px);
+    max-width: 560px;
+  }
+
+  .brand-row {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .board-wrap,
+  .touch-pad {
+    max-width: 340px;
+  }
+
+  .side-panel {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metrics,
+  .piece-panel,
+  .action-row {
+    grid-column: 1 / -1;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .metric {
+    min-height: 64px;
+    padding: 10px;
+  }
+
+  .metric strong {
+    font-size: clamp(1.2rem, 7vw, 1.8rem);
+  }
+
+  .next-stack {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  #app {
+    padding: 12px;
+  }
+
+  .game-shell,
+  .brand-row,
+  .board-wrap,
+  .touch-pad,
+  .side-panel {
+    width: calc(100vw - 24px);
+    max-width: 340px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .status-chip {
+    min-width: 82px;
+    padding: 7px 10px;
+  }
+
+  .board-wrap {
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .status-banner {
+    inset: 8px;
+  }
+
+  .touch-pad {
+    gap: 8px;
+  }
+
+  .touch-pad button {
+    min-height: 48px;
+  }
+
+  .side-panel {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .metrics {
+    gap: 8px;
+  }
+
+  .metric span {
+    font-size: 0.68rem;
+  }
+}

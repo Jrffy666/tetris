@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris</title>
+  </head>
+  <body>
+    <div id="app">
+      <main class="game-shell" aria-label="Tetris game">
+        <section class="play-section">
+          <header class="brand-row">
+            <h1>Tetris</h1>
+            <div id="status-chip" class="status-chip">Ready</div>
+          </header>
+
+          <div class="board-wrap">
+            <div id="game-canvas" class="game-canvas" aria-label="Playfield"></div>
+            <div id="status-banner" class="status-banner is-hidden" aria-live="polite"></div>
+          </div>
+
+          <div class="touch-pad" aria-label="Touch controls">
+            <button type="button" data-action="left" aria-label="Move left" title="Move left">&larr;</button>
+            <button type="button" data-action="rotate" aria-label="Rotate" title="Rotate">&#8635;</button>
+            <button type="button" data-action="right" aria-label="Move right" title="Move right">&rarr;</button>
+            <button type="button" data-action="hold" aria-label="Hold" title="Hold">H</button>
+            <button type="button" data-action="down" aria-label="Soft drop" title="Soft drop">&darr;</button>
+            <button type="button" data-action="hard" aria-label="Hard drop" title="Hard drop">&#8681;</button>
+          </div>
+        </section>
+
+        <aside class="side-panel" aria-label="Game status">
+          <div class="metrics">
+            <div class="metric">
+              <span>Score</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="metric">
+              <span>Lines</span>
+              <strong id="lines">0</strong>
+            </div>
+            <div class="metric">
+              <span>Level</span>
+              <strong id="level">1</strong>
+            </div>
+          </div>
+
+          <section class="piece-panel">
+            <h2>Hold</h2>
+            <div id="hold-piece" class="preview-grid"></div>
+          </section>
+
+          <section class="piece-panel">
+            <h2>Next</h2>
+            <div id="next-pieces" class="next-stack"></div>
+          </section>
+
+          <div class="action-row">
+            <button id="pause-button" type="button" aria-label="Pause" title="Pause">II</button>
+            <button id="restart-button" type="button" aria-label="Restart" title="Restart">R</button>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
