@@ -7,10 +7,15 @@
   </head>
   <body>
     <div id="app">
+      <div class="backdrop-grid" aria-hidden="true"></div>
+      <div class="backdrop-flare" aria-hidden="true"></div>
       <main class="game-shell" aria-label="Tetris game">
         <section class="play-section">
           <header class="brand-row">
-            <h1>Tetris</h1>
+            <div class="title-stack">
+              <span class="brand-kicker">Neon Reactor</span>
+              <h1 data-text="Tetris">Tetris</h1>
+            </div>
             <div id="status-chip" class="status-chip">Ready</div>
           </header>
 
@@ -30,6 +35,7 @@
         </section>
 
         <aside class="side-panel" aria-label="Game status">
+          <div class="panel-title">Core Telemetry</div>
           <div class="metrics">
             <div class="metric">
               <span>Score</span>

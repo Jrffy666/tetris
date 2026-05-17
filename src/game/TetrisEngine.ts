@@ -239,10 +239,12 @@ export class TetrisEngine {
   private hold: PieceKind | null = null;
   private canHold = true;
   private dropTimer = 0;
+  private lockTimer = 0;
   private score = 0;
   private lines = 0;
   private paused = false;
   private gameOver = false;
+  private readonly lockDelay = 420;
 
   constructor() {
     this.reset();
@@ -257,6 +259,7 @@ export class TetrisEngine {
     this.hold = null;
     this.canHold = true;
     this.dropTimer = 0;
+    this.lockTimer = 0;
     this.score = 0;
     this.lines = 0;
     this.paused = false;
@@ -270,13 +273,23 @@ export class TetrisEngine {
       return false;
     }
 
+    if (this.isGrounded()) {
+      this.lockTimer += deltaMs;
+      if (this.lockTimer >= this.lockDelay) {
+        this.lockActive();
+        return true;
+      }
+      return false;
+    }
+
+    this.lockTimer = 0;
     this.dropTimer += deltaMs;
     if (this.dropTimer < this.dropInterval) {
       return false;
     }
 
     this.dropTimer %= this.dropInterval;
-    this.stepDown();
+    this.tryStepDown();
     return true;
   }
 
@@ -291,6 +304,7 @@ export class TetrisEngine {
     }
 
     this.active = next;
+    this.relaxLockTimer();
     return true;
   }
 
@@ -299,9 +313,15 @@ export class TetrisEngine {
       return false;
     }
 
-    const moved = this.stepDown();
+    const moved = this.tryStepDown();
     if (moved) {
       this.score += 1;
+      this.dropTimer = 0;
+    } else {
+      this.lockTimer += 80;
+      if (this.lockTimer >= this.lockDelay) {
+        this.lockActive();
+      }
     }
     return true;
   }
@@ -344,6 +364,7 @@ export class TetrisEngine {
       };
       if (this.isValid(candidate)) {
         this.active = candidate;
+        this.relaxLockTimer();
         return true;
       }
     }
@@ -371,6 +392,7 @@ export class TetrisEngine {
 
     this.canHold = false;
     this.dropTimer = 0;
+    this.lockTimer = 0;
     return true;
   }
 
@@ -406,7 +428,7 @@ export class TetrisEngine {
     return Math.max(70, 760 - (this.level - 1) * 62);
   }
 
-  private stepDown(): boolean {
+  private tryStepDown(): boolean {
     if (!this.active) {
       return false;
     }
@@ -414,10 +436,10 @@ export class TetrisEngine {
     const next = { ...this.active, y: this.active.y + 1 };
     if (this.isValid(next)) {
       this.active = next;
+      this.lockTimer = 0;
       return true;
     }
 
-    this.lockActive();
     return false;
   }
 
@@ -437,6 +459,7 @@ export class TetrisEngine {
     this.clearLines();
     this.spawnNext();
     this.dropTimer = 0;
+    this.lockTimer = 0;
   }
 
   private clearLines(): void {
@@ -505,6 +528,18 @@ export class TetrisEngine {
       ghost = { ...ghost, y: ghost.y + 1 };
     }
     return ghost;
+  }
+
+  private isGrounded(): boolean {
+    return this.active !== null && !this.isValid({ ...this.active, y: this.active.y + 1 });
+  }
+
+  private relaxLockTimer(): void {
+    if (this.isGrounded()) {
+      this.lockTimer = 0;
+      return;
+    }
+    this.lockTimer = 0;
   }
 
   private ensureQueue(): void {
