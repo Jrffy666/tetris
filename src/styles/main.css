@@ -347,6 +347,11 @@ body.is-boosting .board-wrap {
   gap: 12px;
 }
 
+.preview-slot {
+  display: grid;
+  justify-items: start;
+}
+
 .next-stack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
